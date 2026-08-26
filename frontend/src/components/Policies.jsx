@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Shield, CloudRain, Calendar, DollarSign, MapPin, FileText, History, RefreshCw } from 'lucide-react';
 import { fetchUserPolicies } from '../lib/api';
 
@@ -6,7 +6,7 @@ export default function Policies({ user }) {
   const [policies, setPolicies] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const load = async () => {
+  const load = useCallback(async () => {
     setLoading(true);
     try {
       const data = await fetchUserPolicies(user.id);
@@ -16,14 +16,13 @@ export default function Policies({ user }) {
     } finally {
       setLoading(false);
     }
-  };
+  }, [user?.id]);
 
   useEffect(() => {
     if (user?.id) load();
-  }, [user?.id]);
+  }, [user?.id, load]);
 
   const activePolicies = policies.filter(p => p.active_status);
-  const inactivePolicies = policies.filter(p => !p.active_status);
 
   // If no policies from backend, mock one for UI matching
   const displayActive = activePolicies.length > 0 ? activePolicies[0] : { id: 9921, weekly_premium: 24.50, coverage_hours: 40 };

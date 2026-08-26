@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { DollarSign, Activity, AlertCircle, ChevronRight, Zap, RefreshCw, Send, CheckCircle2, Clock, XCircle } from 'lucide-react';
+import { useState, useEffect, useCallback } from 'react';
+import { DollarSign, Activity, AlertCircle, ChevronRight, Zap, RefreshCw, CheckCircle2, Clock, XCircle } from 'lucide-react';
 import { fetchClaims, simulateTrigger } from '../lib/api';
 
 export default function Claims({ user }) {
@@ -8,7 +8,7 @@ export default function Claims({ user }) {
   const [simulating, setSimulating] = useState(false);
   const [triggerType, setTriggerType] = useState('severe_weather');
 
-  const load = async () => {
+  const load = useCallback(async () => {
     setLoading(true);
     try {
       const data = await fetchClaims(user.id);
@@ -18,11 +18,11 @@ export default function Claims({ user }) {
     } finally {
       setLoading(false);
     }
-  };
+  }, [user?.id]);
 
   useEffect(() => {
     if (user?.id) load();
-  }, [user?.id]);
+  }, [user?.id, load]);
 
   const handleSimulate = async () => {
     setSimulating(true);
@@ -176,7 +176,7 @@ export default function Claims({ user }) {
                         </div>
                         <div>
                            <p className="font-bold text-dark text-sm capitalize">{(claim.trigger_type || 'Disruption').replace('_', ' ')}</p>
-                           <p className="text-[10px] font-bold uppercase tracking-wider text-gray-500 mt-1">Policy: #ARK-{claim.policy_id} • {new Date(claim.event_date).toLocaleDateString()}</p>
+                           <p className="text-[10px] font-bold uppercase tracking-wider text-gray-500 mt-1">Claim: #CLM-{claim.id} • {new Date(claim.created_at || Date.now()).toLocaleDateString()}</p>
                            <div className="flex items-center gap-1.5 mt-2">
                              {getStatusIcon(claim.status)}
                              <span className={`text-[10px] font-bold uppercase tracking-wider ${getStatusColor(claim.status)}`}>

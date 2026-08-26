@@ -234,11 +234,11 @@ export default function Dashboard({ user }) {
                  claims.slice(0, 3).map((claim, idx) => (
                    <div key={claim.id || idx} className="relative pl-4">
                      <div className={`absolute left-0 top-1.5 w-2 h-2 rounded-full ${idx === 0 ? 'bg-amber-500 ring-4 ring-amber-100' : 'bg-gray-300'}`}></div>
-                     <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">{formatDate(claim.event_date)}</p>
+                     <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">{formatDate(claim.created_at || claim.event_date)}</p>
                      <p className="text-sm font-bold text-dark">{claim.status === 'approved' ? 'Payout Disbursed' : 'Settlement Triggered'}</p>
                      <p className="text-xs text-gray-500 mb-1 capitalize">{(claim.trigger_type || 'Disruption').replace('_', ' ')} logic threshold met.</p>
                      <p className={`text-sm font-bold ${claim.status === 'approved' ? 'text-dark' : 'text-amber-600'}`}>
-                       {claim.status === 'approved' ? `$${claim.loss_calculated?.toFixed(2)} Paid` : `+$${claim.loss_calculated?.toFixed(2)} Pending`}
+                       {claim.status === 'approved' ? `₹${claim.loss_calculated?.toFixed(2)} Paid` : `+₹${claim.loss_calculated?.toFixed(2)} Pending`}
                      </p>
                    </div>
                  ))

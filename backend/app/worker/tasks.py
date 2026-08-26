@@ -4,6 +4,7 @@ from app.core.celery_app import celery_app
 from app.services.weather_service import fetch_weather_and_aqi, mock_platform_status
 from app.database import AsyncSessionLocal
 from app.models import Trigger, User, Policy, Claim, Payout
+from sqlalchemy import func
 from sqlalchemy.future import select
 from app.ml.fraud_engine import assess_fraud_risk
 
@@ -54,9 +55,14 @@ async def _poll_and_commit(city: str = "Mumbai"):
             await session.commit()
             await session.refresh(trigger_row)
 
-            # Find active policies for affected users
+            # Find active policies only for users located in the affected city
             policies_result = await session.execute(
-                select(Policy).filter(Policy.active_status == True)
+                select(Policy)
+                .join(User, Policy.user_id == User.id)
+                .filter(
+                    Policy.active_status == True,
+                    func.lower(User.city) == func.lower(city),
+                )
             )
             active_policies = policies_result.scalars().all()
 

@@ -24,11 +24,18 @@ var/
 venv/
 .env
 
+# Databases & Runtime Data
+*.db
+*.sqlite
+*.sqlite3
+celerybeat-schedule*
+
 # NodeJS
 node_modules/
 .npm
 .eslintcache
 .vite
+build_error*.txt
 
 # IDEs
 .idea/

@@ -97,7 +97,7 @@ function App() {
               <button onClick={user ? handleLogout : () => document.getElementById('calc-form')?.scrollIntoView()}
                 className="hidden md:block text-xs font-semibold px-4 py-2 rounded-lg transition-all hover:opacity-90"
                 style={{ background: 'var(--amber)', color: '#FFF' }}>
-                {user ? 'Account' : 'Account'}
+                {user ? 'Sign Out' : 'Get Started'}
               </button>
               {/* Mobile hamburger */}
               <button onClick={() => setMobileMenuOpen(o => !o)} className="md:hidden p-2">
@@ -124,7 +124,7 @@ function App() {
         </header>
 
         {/* ── Page Content ───────────────────────────────── */}
-        <main className="flex-1 max-w-7xl mx-auto w-full px-4 md:px-8 py-6 md:py-8">
+        <main className={user ? "flex-1 max-w-7xl mx-auto w-full px-4 md:px-8 py-6 md:py-8" : "flex-1 w-full"}>
           {renderContent()}
         </main>
 

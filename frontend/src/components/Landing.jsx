@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Shield, BarChart3, Zap, CheckCircle2, ChevronRight, Activity, ArrowRight, MapPin } from 'lucide-react';
+import { BarChart3, Zap, CheckCircle2, ChevronRight, Activity, MapPin } from 'lucide-react';
 import { registerUser, login as apiLogin } from '../lib/api';
 
 const CITIES = ['Mumbai', 'Delhi', 'Bangalore', 'Chennai', 'Hyderabad', 'Pune', 'Kolkata', 'Ahmedabad'];
@@ -39,7 +39,7 @@ export default function Landing({ onLogin }) {
   return (
     <div className="min-h-screen pb-20">
       {/* ── Desktop/Mobile Hero Section ────────────────────────────── */}
-      <div className="hero-gradient pt-10 md:pt-20 pb-16 md:pb-28 px-4 md:px-8 border-b border-gray-200">
+      <div className="hero-gradient pt-16 md:pt-28 pb-16 md:pb-28 px-4 md:px-8 border-b border-gray-200">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
           
           {/* Left content */}
@@ -55,7 +55,7 @@ export default function Landing({ onLogin }) {
             </h1>
             
             <p className="text-sm md:text-lg max-w-lg" style={{ color: 'var(--gray-600)', lineHeight: '1.6' }}>
-              Parametric protection for the modern workforce. We cover the variables you can't control—weather, air quality, and traffic—ensuring your income stays consistent.
+              Parametric protection for the modern workforce. We cover the variables you cannot control—weather, air quality, and traffic—ensuring your income stays consistent.
             </p>
 
             <div className="hidden md:flex gap-12 pt-4">
@@ -231,7 +231,7 @@ export default function Landing({ onLogin }) {
       <div className="md:hidden max-w-7xl mx-auto px-4 pb-16">
          <h2 className="text-2xl font-extrabold tracking-tight mb-4">Intelligent <br/><span className="text-amber-500 italic">Response</span> Protocol.</h2>
          <p className="text-sm text-gray-600 mb-6">
-           Traditional insurance fails gig workers because it's too slow. Ark's parametric model uses decentralized data to verify income loss in seconds.
+           Traditional insurance fails gig workers because it is too slow. Ark&apos;s parametric model uses decentralized data to verify income loss in seconds.
          </p>
          
          <div className="flex gap-4 mb-6">
@@ -260,7 +260,7 @@ export default function Landing({ onLogin }) {
       <div className="max-w-4xl mx-auto px-4 py-16 text-center">
         <div className="w-16 h-1 bg-amber-700 mx-auto mb-8 rounded-full"></div>
         <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-10 text-dark">
-          Don't let the forecast <br/> dictate your paycheck.
+          Don&apos;t let the forecast <br/> dictate your paycheck.
         </h2>
         <div className="flex flex-col sm:flex-row justify-center gap-4">
           <button onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})} className="btn-primary min-w-[200px]">
